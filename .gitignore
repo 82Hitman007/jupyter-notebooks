@@ -1,0 +1,57 @@
+# ==============================
+# SENSITIVE FILES - NEVER COMMIT
+# ==============================
+.env
+.env.*
+*.env
+secrets.json
+credentials.json
+
+# ==============================
+# VIRTUAL ENVIRONMENT
+# ==============================
+.venv/
+venv/
+env/
+ENV/
+
+# ==============================
+# JUPYTER NOTEBOOK
+# ==============================
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+**/.ipynb_checkpoints/
+
+# ==============================
+# macOS
+# ==============================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+
+# ==============================
+# VS Code
+# ==============================
+.vscode/
+*.code-workspace
+
+# ==============================
+# Python
+# ==============================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+
+# ==============================
+# Misc
+# ==============================
+*.log
+*.tmp
+.cache/

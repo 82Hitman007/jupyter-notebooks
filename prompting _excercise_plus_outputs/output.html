@@ -1,0 +1,195 @@
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Prompt Evaluation Report</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                line-height: 1.6;
+                margin: 0;
+                padding: 20px;
+                color: #333;
+            }
+            .header {
+                background-color: #f0f0f0;
+                padding: 20px;
+                border-radius: 5px;
+                margin-bottom: 20px;
+            }
+            .summary-stats {
+                display: flex;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            .stat-box {
+                background-color: #fff;
+                border-radius: 5px;
+                padding: 15px;
+                box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+                flex-basis: 30%;
+                min-width: 200px;
+            }
+            .stat-value {
+                font-size: 24px;
+                font-weight: bold;
+                margin-top: 5px;
+            }
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-top: 20px;
+            }
+            th {
+                background-color: #4a4a4a;
+                color: white;
+                text-align: left;
+                padding: 12px;
+            }
+            td {
+                padding: 10px;
+                border-bottom: 1px solid #ddd;
+                vertical-align: top;
+            }
+            tr:nth-child(even) {
+                background-color: #f9f9f9;
+            }
+            .output-cell {
+                white-space: pre-wrap;
+            }
+            .score {
+                font-weight: bold;
+                padding: 5px 10px;
+                border-radius: 3px;
+                display: inline-block;
+            }
+            .score-high {
+                background-color: #c8e6c9;
+                color: #2e7d32;
+            }
+            .score-medium {
+                background-color: #fff9c4;
+                color: #f57f17;
+            }
+            .score-low {
+                background-color: #ffcdd2;
+                color: #c62828;
+            }
+            .output {
+                overflow: auto;
+                white-space: pre-wrap;
+            }
+
+            .output pre {
+                background-color: #f5f5f5;
+                border: 1px solid #ddd;
+                border-radius: 4px;
+                padding: 10px;
+                margin: 0;
+                font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+                font-size: 14px;
+                line-height: 1.4;
+                color: #333;
+                box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+                overflow-x: auto;
+                white-space: pre-wrap; 
+                word-wrap: break-word; 
+            }
+
+            td {
+                width: 20%;
+            }
+            .score-col {
+                width: 80px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="header">
+            <h1>Prompt Evaluation Report</h1>
+            <div class="summary-stats">
+                <div class="stat-box">
+                    <div>Total Test Cases</div>
+                    <div class="stat-value">4</div>
+                </div>
+                <div class="stat-box">
+                    <div>Average Score</div>
+                    <div class="stat-value">8.8 / 10</div>
+                </div>
+                <div class="stat-box">
+                    <div>Pass Rate (≥7)</div>
+                    <div class="stat-value">100.0%</div>
+                </div>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Scenario</th>
+                    <th>Prompt Inputs</th>
+                    <th>Solution Criteria</th>
+                    <th>Output</th>
+                    <th>Score</th>
+                    <th>Reasoning</th>
+                </tr>
+            </thead>
+            <tbody>
+    
+            <tr>
+                <td>Testing with an abstract from a psychology paper containing multiple distinct but related concepts about human behavior and cognitive development</td>
+                <td class="prompt-inputs"><strong>content:</strong> Recent advances in developmental psychology highlight the complex interplay between social learning and cognitive development in early childhood. Studies demonstrate that children aged 3-5 exhibit sophisticated theory of mind capabilities, allowing them to understand others' mental states and predict behavior. This social-cognitive growth occurs in parallel with executive function development, particularly working memory and inhibitory control. Cultural factors significantly shape these developmental trajectories, with cross-cultural research revealing variations in the timing and expression of these abilities across different societal contexts.</td>
+                <td class="criteria">• Extracts all distinct psychological concepts mentioned in the text<br>• Represents topics as an array of strings</td>
+                <td class="output"><pre>["developmental psychology", "social learning", "cognitive development", "early childhood", "theory of mind", "mental states", "executive function", "working memory", "inhibitory control", "cultural factors", "cross-cultural research", "social-cognitive growth"]</pre></td>
+                <td class="score-col"><span class="score score-high">9</span></td>
+                <td class="reasoning">The solution meets all mandatory requirements by providing a valid JSON array of topic strings without extra commentary. It successfully extracts the key psychological concepts and terms from the passage. While a few minor topics could potentially be added, the core concepts are well-represented.</td>
+            </tr>
+        
+            <tr>
+                <td>Testing with a methodology section from an engineering paper that contains specific technical processes and experimental steps intermingled with results</td>
+                <td class="prompt-inputs"><strong>content:</strong> The experimental procedure involved three main phases. First, the copper nanoparticles were synthesized via chemical reduction using sodium borohydride (NaBH4) as the reducing agent, resulting in particles with mean diameter of 25±3 nm. Subsequently, these nanoparticles were dispersed in a polyvinyl alcohol (PVA) matrix through sonication at 40 kHz for 30 minutes, achieving uniform distribution as confirmed by SEM imaging. Finally, the nanocomposite films were prepared by solution casting followed by thermal treatment at 180°C, producing flexible films with thickness of 100±5 μm and enhanced thermal conductivity of 2.3 W/mK.</td>
+                <td class="criteria">• Extracts distinct experimental procedures and methods<br>• Identifies key materials and substances mentioned<br>• Captures specific technical parameters and measurements</td>
+                <td class="output"><pre>["copper nanoparticles", "chemical reduction", "sodium borohydride", "polyvinyl alcohol", "sonication", "SEM imaging", "nanocomposite films", "solution casting", "thermal treatment", "thermal conductivity"]</pre></td>
+                <td class="score-col"><span class="score score-high">8</span></td>
+                <td class="reasoning">The solution meets all mandatory formatting requirements and captures most key topics, materials and procedures. However, it omits some specific technical parameters that could be considered distinct topics. Overall strong but room for minor improvements in comprehensiveness.</td>
+            </tr>
+        
+            <tr>
+                <td>Testing with a literature review paragraph containing citations and references mixed in with the actual topic discussion</td>
+                <td class="prompt-inputs"><strong>content:</strong> Recent studies on climate change communication have revealed several key patterns. Smith et al. (2021) demonstrated that narrative framing significantly impacts public engagement, while Jones and Wilson (2020) found emotional appeals to be less effective than fact-based approaches (p=0.03). A meta-analysis by Chen (2022) further showed that scientific literacy correlates strongly with climate action support (r=0.67, n=1205). Building on these findings, researchers have begun exploring multimodal communication strategies that combine data visualization with storytelling techniques (Brown et al., 2023; Davis, 2022).</td>
+                <td class="criteria">• Extracts core research topics without including citations/references<br>• Includes all distinct topics mentioned in the text</td>
+                <td class="output"><pre>["narrative framing", "public engagement", "emotional appeals", "fact-based approaches", "scientific literacy", "climate action", "climate change communication", "data visualization", "multimodal communication", "storytelling techniques"]</pre></td>
+                <td class="score-col"><span class="score score-high">9</span></td>
+                <td class="reasoning">The solution meets all mandatory requirements by providing a clean JSON array of topic strings. It successfully extracts the core research topics while avoiding citations and references. The topics are distinct and accurately reflect the content of the passage. Only minor improvements could be made in topic phrasing precision.</td>
+            </tr>
+        
+            <tr>
+                <td>Testing with a conclusion section that summarizes multiple key findings and their implications across different domains of research</td>
+                <td class="prompt-inputs"><strong>content:</strong> This study has revealed several significant findings with broad implications. Our analysis demonstrates that early childhood nutrition interventions had lasting cognitive benefits into adolescence, with 15% higher academic performance observed in the treatment group. The data also showed important socioeconomic effects, as families in the program reported 23% higher household income after 10 years. From a public health perspective, participants exhibited lower rates of chronic disease, with a 34% reduction in obesity prevalence compared to controls. These results suggest that early childhood programs can generate sustained benefits across cognitive development, economic outcomes, and population health domains, supporting an integrated approach to early intervention policy.</td>
+                <td class="criteria">• Extracts all distinct research topics/domains mentioned in the conclusion<br>• Topics are represented as simple strings in a JSON array</td>
+                <td class="output"><pre>[
+    "early childhood nutrition interventions",
+    "cognitive benefits",
+    "academic performance",
+    "socioeconomic effects",
+    "household income",
+    "public health",
+    "chronic disease",
+    "obesity prevalence",
+    "cognitive development",
+    "economic outcomes",
+    "population health",
+    "early intervention policy"
+]</pre></td>
+                <td class="score-col"><span class="score score-high">9</span></td>
+                <td class="reasoning">The solution meets all mandatory requirements by providing a clean JSON array of topic strings. It successfully captures the key research domains discussed in the passage including health, economic, and developmental aspects. While there is some potential redundancy in the topics, this does not violate any of the core criteria.</td>
+            </tr>
+        
+            </tbody>
+        </table>
+    </body>
+    </html>
+    

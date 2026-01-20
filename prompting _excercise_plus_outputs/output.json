@@ -1,0 +1,67 @@
+[
+  {
+    "output": "[\"developmental psychology\", \"social learning\", \"cognitive development\", \"early childhood\", \"theory of mind\", \"mental states\", \"executive function\", \"working memory\", \"inhibitory control\", \"cultural factors\", \"cross-cultural research\", \"social-cognitive growth\"]",
+    "test_case": {
+      "prompt_inputs": {
+        "content": "Recent advances in developmental psychology highlight the complex interplay between social learning and cognitive development in early childhood. Studies demonstrate that children aged 3-5 exhibit sophisticated theory of mind capabilities, allowing them to understand others' mental states and predict behavior. This social-cognitive growth occurs in parallel with executive function development, particularly working memory and inhibitory control. Cultural factors significantly shape these developmental trajectories, with cross-cultural research revealing variations in the timing and expression of these abilities across different societal contexts."
+      },
+      "solution_criteria": [
+        "Extracts all distinct psychological concepts mentioned in the text",
+        "Represents topics as an array of strings"
+      ],
+      "task_description": "\"\n    Extract topics out of a passage of text from a scholarly article into a JSON array of strings\"\n    ",
+      "scenario": "Testing with an abstract from a psychology paper containing multiple distinct but related concepts about human behavior and cognitive development"
+    },
+    "score": 9,
+    "reasoning": "The solution meets all mandatory requirements by providing a valid JSON array of topic strings without extra commentary. It successfully extracts the key psychological concepts and terms from the passage. While a few minor topics could potentially be added, the core concepts are well-represented."
+  },
+  {
+    "output": "[\"copper nanoparticles\", \"chemical reduction\", \"sodium borohydride\", \"polyvinyl alcohol\", \"sonication\", \"SEM imaging\", \"nanocomposite films\", \"solution casting\", \"thermal treatment\", \"thermal conductivity\"]",
+    "test_case": {
+      "prompt_inputs": {
+        "content": "The experimental procedure involved three main phases. First, the copper nanoparticles were synthesized via chemical reduction using sodium borohydride (NaBH4) as the reducing agent, resulting in particles with mean diameter of 25\u00b13 nm. Subsequently, these nanoparticles were dispersed in a polyvinyl alcohol (PVA) matrix through sonication at 40 kHz for 30 minutes, achieving uniform distribution as confirmed by SEM imaging. Finally, the nanocomposite films were prepared by solution casting followed by thermal treatment at 180\u00b0C, producing flexible films with thickness of 100\u00b15 \u03bcm and enhanced thermal conductivity of 2.3 W/mK."
+      },
+      "solution_criteria": [
+        "Extracts distinct experimental procedures and methods",
+        "Identifies key materials and substances mentioned",
+        "Captures specific technical parameters and measurements"
+      ],
+      "task_description": "\"\n    Extract topics out of a passage of text from a scholarly article into a JSON array of strings\"\n    ",
+      "scenario": "Testing with a methodology section from an engineering paper that contains specific technical processes and experimental steps intermingled with results"
+    },
+    "score": 8,
+    "reasoning": "The solution meets all mandatory formatting requirements and captures most key topics, materials and procedures. However, it omits some specific technical parameters that could be considered distinct topics. Overall strong but room for minor improvements in comprehensiveness."
+  },
+  {
+    "output": "[\"narrative framing\", \"public engagement\", \"emotional appeals\", \"fact-based approaches\", \"scientific literacy\", \"climate action\", \"climate change communication\", \"data visualization\", \"multimodal communication\", \"storytelling techniques\"]",
+    "test_case": {
+      "prompt_inputs": {
+        "content": "Recent studies on climate change communication have revealed several key patterns. Smith et al. (2021) demonstrated that narrative framing significantly impacts public engagement, while Jones and Wilson (2020) found emotional appeals to be less effective than fact-based approaches (p=0.03). A meta-analysis by Chen (2022) further showed that scientific literacy correlates strongly with climate action support (r=0.67, n=1205). Building on these findings, researchers have begun exploring multimodal communication strategies that combine data visualization with storytelling techniques (Brown et al., 2023; Davis, 2022)."
+      },
+      "solution_criteria": [
+        "Extracts core research topics without including citations/references",
+        "Includes all distinct topics mentioned in the text"
+      ],
+      "task_description": "\"\n    Extract topics out of a passage of text from a scholarly article into a JSON array of strings\"\n    ",
+      "scenario": "Testing with a literature review paragraph containing citations and references mixed in with the actual topic discussion"
+    },
+    "score": 9,
+    "reasoning": "The solution meets all mandatory requirements by providing a clean JSON array of topic strings. It successfully extracts the core research topics while avoiding citations and references. The topics are distinct and accurately reflect the content of the passage. Only minor improvements could be made in topic phrasing precision."
+  },
+  {
+    "output": "[\n    \"early childhood nutrition interventions\",\n    \"cognitive benefits\",\n    \"academic performance\",\n    \"socioeconomic effects\",\n    \"household income\",\n    \"public health\",\n    \"chronic disease\",\n    \"obesity prevalence\",\n    \"cognitive development\",\n    \"economic outcomes\",\n    \"population health\",\n    \"early intervention policy\"\n]",
+    "test_case": {
+      "prompt_inputs": {
+        "content": "This study has revealed several significant findings with broad implications. Our analysis demonstrates that early childhood nutrition interventions had lasting cognitive benefits into adolescence, with 15% higher academic performance observed in the treatment group. The data also showed important socioeconomic effects, as families in the program reported 23% higher household income after 10 years. From a public health perspective, participants exhibited lower rates of chronic disease, with a 34% reduction in obesity prevalence compared to controls. These results suggest that early childhood programs can generate sustained benefits across cognitive development, economic outcomes, and population health domains, supporting an integrated approach to early intervention policy."
+      },
+      "solution_criteria": [
+        "Extracts all distinct research topics/domains mentioned in the conclusion",
+        "Topics are represented as simple strings in a JSON array"
+      ],
+      "task_description": "\"\n    Extract topics out of a passage of text from a scholarly article into a JSON array of strings\"\n    ",
+      "scenario": "Testing with a conclusion section that summarizes multiple key findings and their implications across different domains of research"
+    },
+    "score": 9,
+    "reasoning": "The solution meets all mandatory requirements by providing a clean JSON array of topic strings. It successfully captures the key research domains discussed in the passage including health, economic, and developmental aspects. While there is some potential redundancy in the topics, this does not violate any of the core criteria."
+  }
+]
